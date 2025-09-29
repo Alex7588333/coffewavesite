@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <!-- Сайт розроблено студентом Ямпольским Володимиром, група ФЕМП 5-3 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoffeWave</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; font-family: 'Roboto', sans-serif; background:#fdf6ec; color:#4b3f2f; }
+    header { background:#a67c52; color:white; padding:15px 20px; display:flex; align-items:center; justify-content:space-between; }
+    header h1 { font-family:'Playfair Display', serif; margin:0; font-size:2rem; }
+    nav a { color:white; text-decoration:none; margin-left:15px; font-weight:500; cursor:pointer; }
+    nav a:hover { text-decoration:underline; }
+    section { display:none; padding:30px 20px; animation:fadeIn 0.5s; }
+    section.active { display:block; }
+    h2 { font-family:'Playfair Display', serif; color:#3e2f21; margin-top:0; }
+    .menu-item { display:flex; justify-content:space-between; margin:10px 0; }
+    .menu-item button { background:#d6a77a; border:none; padding:5px 10px; cursor:pointer; border-radius:4px; color:white; }
+    .menu-item button:hover { background:#c28a5b; }
+    .calculator { margin-top:20px; padding:15px; border:1px solid #d6a77a; border-radius:8px; background:#fff7f0; }
+    .cart { margin-top:10px; font-weight:500; }
+    form { display:flex; flex-direction:column; max-width:400px; }
+    form input, form textarea { margin-bottom:10px; padding:8px; border-radius:4px; border:1px solid #ccc; }
+    form button { padding:10px; border:none; border-radius:5px; background:#a67c52; color:white; cursor:pointer; }
+    form button:hover { background:#8b5e3c; }
+    footer { background:#a67c52; color:white; text-align:center; padding:15px 0; margin-top:20px; }
+    .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; }
+    .modal-content { background:white; padding:20px; border-radius:8px; max-width:300px; text-align:center; }
+    .hero-img { max-width:200px; margin:20px 0; }
+    ul { padding-left:20px; }
+    @keyframes fadeIn { from {opacity:0;} to{opacity:1;} }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>CoffeWave ☕️</h1>
+  <nav>
+    <a onclick="showSection('home')">Головна</a>
+    <a onclick="showSection('menu')">Послуги</a>
+    <a onclick="showSection('promos')">Акції</a>
+    <a onclick="showSection('events')">Події</a>
+    <a onclick="showSection('contacts')">Контакти</a>
+  </nav>
+</header>
+
+<section id="home" class="active">
+  <h2>Ласкаво просимо в CoffeWave!</h2>
+  <p>В CoffeWave ми поєднуємо ароматну каву з теплом затишного простору. У нас ви можете насолодитися класичними напоями, новими авторськими рецептами, а також спеціальними пропозиціями та подіями. Кожен день ми прагнемо створити атмосферу, де кожна чашка кави стає маленьким святом.</p>
+  <img class="hero-img" src="https://cdn-icons-png.flaticon.com/512/4566/4566566.png" alt="Іконка кави">
+  <p>Наша команда дбайливо обирає кожне зернятко та готує його з любов’ю. Ми цінуємо кожного відвідувача та прагнемо зробити ваш день приємнішим.</p>
+</section>
+
+<section id="menu">
+  <h2>Меню та ціни</h2>
+  <div id="menu-list"></div>
+
+  <div class="calculator">
+    <h3>Калькулятор замовлення</h3>
+    <p>Виберіть кількість напоїв, і ми одразу підрахуємо загальну суму вашого замовлення. Ви можете комбінувати різні напої та експериментувати зі своїм ідеальним сетом смаків!</p>
+    <div id="calculator-items"></div>
+    <div class="cart">
+      <strong>Сума: </strong><span id="total">0₴</span>
+    </div>
+  </div>
+</section>
+
+<section id="promos">
+  <h2>Акції на напої</h2>
+  <p>Ми любимо радувати наших гостей спеціальними пропозиціями, щоб кожен візит у CoffeWave був ще приємнішим.</p>
+  <ul>
+    <li>Happy Hour кави – з 10:00 до 12:00 будь-яка кава за півціни. Ідеальний час для ранкового настрою!</li>
+    <li>Друге лате у подарунок – купуєте одне, друге за 50₴. Поділіться радістю з другом або колегою.</li>
+    <li>Кава + десерт – при замовленні кави, десерт зі знижкою 20%. Смачне поєднання для гурманів.</li>
+    <li>Кава для підписників – підписалися на наші соцмережі, отримуєте знижку 10% на будь-який напій. Будьте з нами завжди!</li>
+  </ul>
+</section>
+
+<section id="events">
+  <h2>Тематичні події</h2>
+  <p>Щотижня у CoffeWave ми проводимо цікаві заходи, щоб ви могли насолодитися кавою і спілкуванням у затишній атмосфері.</p>
+  <ul>
+    <li>Вечір настільних ігор – щоп’ятниці з 18:00. Спеціальні напої за «геймерськими» цінами та приємна компанія гарантовані.</li>
+    <li>Музичні вечори – жива акустика або DJ у вихідні. Ідеальна можливість розслабитися після робочого тижня.</li>
+    <li>Кавові майстер-класи – дізнайтесь, як правильно варити еспресо або робити латте-арт. Станьте баристою на один вечір!</li>
+    <li>Літературні вечори – читання книг або поезії з кавою зі знижкою для учасників. Натхнення та тепло у кожному ковтку.</li>
+  </ul>
+</section>
+
+<section id="contacts">
+  <h2>Контакти</h2>
+  <p>Зв’яжіться з нами будь-яким зручним способом. Ми завжди раді вашим відгукам та питанням.</p>
+  <p>Телефони:</p>
+  <ul>
+    <li>+38073 123 4567</li>
+    <li>+38098 987 6543</li>
+    <li>+38050 555 3322</li>
+  </ul>
+  <p>Email: coffeewave@gmail.com</p>
+  <p>Години роботи: Пн-Нд 08:00 - 22:00</p>
+
+  <h3>Зв’яжіться з нами</h3>
+  <form id="contactForm">
+    <input type="text" id="name" placeholder="Ваше ім'я" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <textarea id="message" placeholder="Повідомлення" required></textarea>
+    <button type="submit">Надіслати</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2025 CoffeWave | Розроблено Ямпольский Володимир, група ФЕМП 5-3</p>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <p>Дякуємо! Ваше повідомлення відправлено.</p>
+    <button onclick="closeModal()">Закрити</button>
+  </div>
+</div>
+
+<script>
+  // --- ПЕРЕМИКАННЯ СЕКЦІЙ ---
+  function showSection(id) {
+    document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  // --- МАСИВ МЕНЮ ---
+  const menuItems = [
+    {name:'Еспресо', price:50}, {name:'Американо', price:60}, {name:'Капучино', price:75},
+    {name:'Лате (класичний/ванільний/карамельний)', price:85}, {name:'Раф (ваніль, карамель, фісташка)', price:95},
+    {name:'Мокачино', price:90}, {name:'Зелений чай', price:55}, {name:'Чорний чай з бергамотом', price:55},
+    {name:'Матча латте', price:95}, {name:'Айс-латте', price:90}, {name:'Фраппе (класичний/шоколадний/карамельний)', price:110},
+    {name:'Лимонад домашній (лимон, м’ята, ягоди)', price:80}
+  ];
+
+  const menuList = document.getElementById('menu-list');
+  menuItems.forEach((item) => {
+    const div = document.createElement('div');
+    div.className = 'menu-item';
+    div.innerHTML = `<span>${item.name} – ${item.price}₴</span>`;
+    menuList.appendChild(div);
+  });
+
+  // --- КАЛЬКУЛЯТОР ---
+  const calcDiv = document.getElementById('calculator-items');
+  let total = 0;
+  menuItems.forEach((item, index) => {
+    const div = document.createElement('div');
+    div.className = 'menu-item';
+    div.innerHTML = `<span>${item.name} – ${item.price}₴</span> <input type="number" min="0" value="0" id="qty${index}" style="width:50px;">`;
+    calcDiv.appendChild(div);
+    document.getElementById(`qty${index}`).addEventListener('input', () => {
+      let sum = 0;
+      menuItems.forEach((itm, idx) => {
+        const val = parseInt(document.getElementById(`qty${idx}`).value) || 0;
+        sum += val * itm.price;
+      });
+      total = sum;
+      document.getElementById('total').textContent = total + '₴';
+    });
+  });
+
+  // --- ФОРМА ---
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('modal').style.display='flex';
+  });
+  function closeModal(){ document.getElementById('modal').style.display='none'; }
+</script>
+
+</body>
+</html>
+
